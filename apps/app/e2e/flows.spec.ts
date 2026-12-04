@@ -237,6 +237,9 @@ test('in English, a bill card is in English and a scam card warns first', async 
 });
 
 test('appointments show and say the time; a moved one gives the new date; a start date is not a deadline', async ({ page }) => {
+  // The messages below carry fixed dates in November 2026; once those pass, a "from" date is no longer upcoming and is
+  // rightly not shown. Pin the page's clock before them so the test does not start failing as the calendar moves on.
+  await page.clock.setFixedTime(new Date('2026-11-10T09:00:00'));
   const { errors } = await setup(page);
   await page.goto('#/example/hospital');
   await page.waitForSelector('.card .sec-deadline');
