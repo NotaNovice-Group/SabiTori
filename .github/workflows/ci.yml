@@ -4,6 +4,8 @@ on:
   push:
     branches: [main]
   pull_request:
+    # Draft pull requests run nothing: checks start at "Ready for review".
+    types: [opened, synchronize, reopened, ready_for_review]
 
 concurrency:
   group: ci-${{ github.ref }}
@@ -14,6 +16,7 @@ permissions:
 
 jobs:
   test:
+    if: github.event.pull_request.draft != true
     name: Test, typecheck, packs
     runs-on: ubuntu-24.04
     steps:
